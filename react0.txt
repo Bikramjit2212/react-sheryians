@@ -1,0 +1,10 @@
+JS Library for creating modern frontend & not framework
+created by facebook in 2011 named as Fax JS, 2013-> ReactJS
+SPA = Single Page Application
+virtual dom = light weight copy of real dom
+real dom = render tree; main visual
+React = light weight Copy of Real DOM, naming as virtual DOM
+CDN = Content Delivery Network, copy nearest server
+links -> Library, framework
+props -> arguments/properties/attributes of that element
+ESM = E S Module -> came after ES6 -> this knows import export of a file
