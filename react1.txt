@@ -35,3 +35,10 @@ from 2016 -> fiber -> it is a new engine for updating react
 stack engine vs fiber
 fiber is more optimised than stack; 
 fiber is also a tree like stack
+// using react from cdn is not safe
+JS Playstore = npm
+LTS = long term support
+jsx = js inside html; extension to create html + js
+
+let root = document.querySelector("#root") // real DOM
+ReactDOM.createRoot(root).render(h1) // virtual DOM
