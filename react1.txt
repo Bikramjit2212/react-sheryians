@@ -1,0 +1,37 @@
+DOM = tree like structure
+React creates virtual DOM
+Real DOM - React DOM - Virtual DOM
+
+Updates = Anything we update in react the full process is called as Reconciliation
+
+Reconciliation =  a process for doing updation in react
+1. render phase
+2. commit phase
+its a process to updating real DOM
+diffing algorithm = comparison between old virtual DOM vs new virtual dom
+
+--------------------------------------------------
+Updation in React
+
+Render phase = 
+1. Reconciliation
+2. Creating new virtual dom
+3. comparison btwn old virtual dom vs new virtual dom
+4. diffing algorithm
+5. changes has been saved
+
+Commit phase = 
+1. update the real dom
+2. paint in browser
+3. result in ui 
+
+after real dom update, now new virtual dom created
+virtual dom is replaced by real dom after changes 
+Reconciliationruns in render & commit phase
+
+react till 2015 -> Reconciliation used to follow stack engine
+from 2016 -> fiber -> it is a new engine for updating react
+
+stack engine vs fiber
+fiber is more optimised than stack; 
+fiber is also a tree like stack
