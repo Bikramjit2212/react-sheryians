@@ -13,4 +13,11 @@ it is an extension
 this helps to understand babel
 
 ----------------------------------------------------------
-Components
+Components = functions
+rules of Components:
+1. file -> 1st letter should be uppercase
+2. function -> 1st letter uppercase
+3. call will be like elements -> </About> not like About()
+props = blank object, which comes under all functional object
+we will always have to call components in -> [ <About width='90'/> ] <- this format
+props are also children and children are also children

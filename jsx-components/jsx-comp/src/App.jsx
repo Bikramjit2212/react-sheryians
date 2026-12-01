@@ -1,11 +1,12 @@
 import React from "react";
 let App = () => {
-  let ui = React.createElement('div', {}, [
-    React.createElement('h1',{}, "Hello H1"),
-    React.createElement('h2',{}, "Hello H2"),
-    React.createElement('h3',{}, "Hello H3")
-  ]);
-  return ui;
+  return (
+    <div>
+      <h1>Hello H1</h1>
+      <h2>Hello H2</h2>
+      <h3>Hello H3</h3>
+    </div>
+  );
 }
 
 export default App;
