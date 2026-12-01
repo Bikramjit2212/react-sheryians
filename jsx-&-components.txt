@@ -1,0 +1,16 @@
+vite -> build tool
+1. bundler = rollup/esbuild
+2. compiler = transpilers = babel
+3. builds = rolldown - vite bundler
+
+the main page in vite is App.jsx inside src folder
+
+hmr = hot module replacement, vite uses to perform reconciliation
+
+JSX = JS XML
+XML = markup language = HTML
+it is an extension
+this helps to understand babel
+
+----------------------------------------------------------
+Components
