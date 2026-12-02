@@ -1,0 +1,25 @@
+props != arguments
+rafce = boiler plate = in extension -> es7
+export deafault -> global export, which can be imported globally by any name
+export = only 1 value exports from pure object & the name during the export should be same
+default export = global exportwhose name can be anything
+reload =  start from 0
+rerender = only refresh, data resets
+hooks = react hooks -> this is what it makes react
+useState = hooks that rerenders the app & updates the value
+
+[state, setState] = useState()
+state = actual value
+setState = function which updates the state, and rerenders the full app, and the function
+
+
+setFunction = it has 2 works:
+1. update its own state
+2. rerendering its parent functional component
+React limits too many rerenders. React limits the number of renders to prevent and infinite loop
+we cant call set function globally, only to be called inside a function only
+hooks can only be called inside a functional component
+
+
+setFunctions rules:
+1. if same value then no rerender & no update
