@@ -1,0 +1,53 @@
+example of writing setfunction:
+---------------------------------------------------
+import React, { useState } from "react";
+
+const Counter = () => {
+  let [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <h1>Count is {count}</h1>
+      <button
+        onClick={() => {
+          setCount(count + 1);
+        }}
+      >
+        Inc
+      </button>
+    </div>
+  );
+};
+
+export default Counter;
+-------------------------------------------------------
+
+if we do :
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(count + 1);
+output comes 1time only = this is called as batching in react
+
+Inside setfunction = previous = prev = is current state 
+there are lots of functions in every hooks
+forEach doesnt returns data
+map returns data
+eg:
+----------------------------------------------
+ return (
+    <div>
+      <h1>Hello App</h1>
+
+      {
+        productsData.map((elem)=>{
+          return <h1>{elem.title}</h1>
+        })
+      }
+    </div>
+  );
+-----------------------------------------------
+in functional component return is mandatory
+
+setfunction = state update
+
+
