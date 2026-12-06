@@ -2,26 +2,39 @@ import React, { useState } from 'react'
 
 const Web = () => {
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-  })
+  const [formData, setFormData] = useState({});
+
+  // if there is no object created it will create a new object
+
+  console.log("formData:", formData);
+  
+  const handleChange = (e)=> {
+    setFormData({...formData, [e.target.name]: e.target.value})
+  }
   
 
   return (
     <div className='flex flex-col gap-5 w-60'>
       
       {/* this is how we take values from input */}
-      <input className='border-2' 
+      <input 
+      name='name'
+      onChange={ handleChange }
+      className='border-2' 
       type="text" 
       placeholder='Name' />
 
-      <input className='border-2' 
+      <input 
+      name='email'
+      onChange={handleChange }
+      className='border-2' 
       type="text" 
       placeholder='Mail' />
       
-      <input className='border-2' 
+      <input 
+      name='password'
+      onChange={handleChange }
+      className='border-2' 
       type="text" 
       placeholder='Password' />
 
