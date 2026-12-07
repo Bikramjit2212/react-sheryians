@@ -175,4 +175,181 @@ const Web = () => {
       <h1>Password: {password}</h1> */}
     </div>
   )
+}hmr = hot module replacement
+monitors project everytime the tree is rebuild 
+esbuild = in development [localhost...]
+rollup = after deployment
+both are called as bundlers
+useState = maintain state, rerender own component, to update state, and provide interactivity
+immutable= original value cant change/update, all primitive types, useStatear eimmutable
+mutable= all reference type
+reacr = runs in parts
+
+------------------------------------------------------------------
+form Handling
+this is how we take values from input:
+------------------------------------------
+    <input onChange={(e)=>console.log(e.target.value)} 
+    className='border-2' 
+    type="text" 
+    placeholder='Name' />
+------------------------------------------
+
+3 Input Handling approaches:
+1. brute force = number of inputs = no. of states
+2. better = use objects in useState (completes in 1 state)
+3. optimised
+
+to send data to react we need hooks otherwise react wont know & how to do it? = using useState
+
+state are immutable, we cant change the state, it directly takes new data
+
+this is how we inform react:
+===============================================
+const [name, setName] = useState("")
+  console.log(name);
+  
+
+  return (
+    <div className='flex flex-col gap-5 w-60'>
+      
+      {/* this is how we take values from input */}
+      <input onChange={(e)=>{
+        setName(e.target.value)
+      }} 
+      className='border-2' 
+      type="text" 
+      placeholder='Name' />
+    </div>
+  )
+
+==============================================
+brute force: number of input boxes = number of useState
+const Web = () => {
+
+  const [name, setName] = useState("")
+  const [mail, setMail] = useState("")
+  const [password, setPassword] = useState("")
+  console.log(name);
+
+  return (
+    <div className='flex flex-col gap-5 w-60'>
+      
+      {/* this is how we take values from input */}
+      <input onChange={(e)=>{
+        setName(e.target.value)
+      }} 
+      className='border-2' 
+      type="text" 
+      placeholder='Name' />
+
+      <input onChange={(e)=>{
+        setMail(e.target.value)
+      }} 
+      className='border-2' 
+      type="text" 
+      placeholder='Mail' />
+      
+      <input onChange={(e)=>{
+        setPassword(e.target.value)
+      }} 
+      className='border-2' 
+      type="text" 
+      placeholder='Password' />
+
+      <button className='border-2' >Submit</button>
+
+      <h1>Name: {name}</h1>
+      <h1>Mail: {mail}</h1>
+      <h1>Password: {password}</h1>
+    </div>
+  )
+}
+=============================================
+better approaches:
+const Web = () => {
+
+  const [formData, setFormData] = useState({});
+
+  // if there is no object created it will create a new object as we are using spread operator for taking reference data -> ...formData
+
+  console.log("formData:", formData);
+  
+    return (
+    <div className='flex flex-col gap-5 w-60'>
+      
+      {/* this is how we take values from input */}
+      <input 
+      onChange={(e)=> setFormData({...formData, name: e.target.value}) }
+      className='border-2' 
+      type="text" 
+      placeholder='Name' />
+
+      <input 
+      onChange={(e)=> setFormData({...formData, email: e.target.value}) }
+      className='border-2' 
+      type="text" 
+      placeholder='Mail' />
+      
+      <input 
+      onChange={(e)=> setFormData({...formData, password: e.target.value}) }
+      className='border-2' 
+      type="text" 
+      placeholder='Password' />
+
+      <button className='border-2' >Submit</button>
+
+      {/* <h1>Name: {name}</h1>
+      <h1>Mail: {mail}</h1>
+      <h1>Password: {password}</h1> */}
+    </div>
+  )
+}
+=================================================
+optimised approaches:
+const Web = () => {
+
+  const [formData, setFormData] = useState({});
+
+  // if there is no object created it will create a new object
+
+  console.log("formData:", formData);
+  
+  const handleChange = (e)=> {
+    setFormData({...formData, [e.target.name]: e.target.value})
+  }
+  
+
+  return (
+    <div className='flex flex-col gap-5 w-60'>
+      
+      {/* this is how we take values from input */}
+      <input 
+      name='name'
+      onChange={ handleChange }
+      className='border-2' 
+      type="text" 
+      placeholder='Name' />
+
+      <input 
+      name='email'
+      onChange={handleChange }
+      className='border-2' 
+      type="text" 
+      placeholder='Mail' />
+      
+      <input 
+      name='password'
+      onChange={handleChange }
+      className='border-2' 
+      type="text" 
+      placeholder='Password' />
+
+      <button className='border-2' >Submit</button>
+
+      {/* <h1>Name: {name}</h1>
+      <h1>Mail: {mail}</h1>
+      <h1>Password: {password}</h1> */}
+    </div>
+  )
 }
