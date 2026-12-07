@@ -175,6 +175,7 @@ const Web = () => {
       <h1>Password: {password}</h1> */}
     </div>
   )
+<<<<<<< HEAD
 }hmr = hot module replacement
 monitors project everytime the tree is rebuild 
 esbuild = in development [localhost...]
@@ -352,4 +353,6 @@ const Web = () => {
       <h1>Password: {password}</h1> */}
     </div>
   )
+=======
+>>>>>>> d3a7832c76db377ed60df9d9abacaa1c472a69c0
 }
