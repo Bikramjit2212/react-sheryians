@@ -1,0 +1,6 @@
+in react there should be very low rerendering, then only it can be efficient
+useRef = hook, uses to fetch Real DOM Element
+in useRef = object & current both comes, because 1 reference can store multiple reference
+useRef is a hook that stores the reference of an element 
+in whichever component react hook form is used it will rerender twice
+we can use react hook form to handle form handling, it is not react package, it's a 3rd party plugin
