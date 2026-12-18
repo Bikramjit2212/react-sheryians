@@ -1,0 +1,7 @@
+Local Storage = Browser Storage 
+its a permanenet storage of browser; max = 5mb; can hold only string data
+this is how we store data in localstorage =   localStorage.setItem("name", "Roy")
+retrieve => let nam = localStorage.getItem("name")
+JSON = Javascript object notation => just a formatter
+local storage is a synchronous part
+to get unique id always = u can use nanoid or u can use date.now for unique id 
