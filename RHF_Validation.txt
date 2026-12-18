@@ -1,0 +1,5 @@
+React Hook Form =  handles everything
+not from official react but helps for input fields
+RHF runs 2 times
+error = blank object i.e. => blank object is a truthy value
+Why react hook form runs twice in component? => React Hook Form typically causes a component to run twice on mount due to React's <StrictMode> in development and an internal state update inside useForm
