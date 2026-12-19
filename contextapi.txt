@@ -1,0 +1,15 @@
+lucide react is for icons
+helps to take data from the context = useContext()
+create context api
+
+steps for context api:
+1. make a folder as context
+2. create ur context[store]=>createContext()
+3. make ur contextProvider:
+- make a Context Provider Function which accepts a children
+- return <MyStore.Provider> {children} </MyStore.Provider>
+4. hold ur data inside context contextProvider
+5. pass value prop & pass the data 
+6. wrap ur main single functional component in main.jsx
+
+when we have lots of components and we have to share the data then we should use context API 
