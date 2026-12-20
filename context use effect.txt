@@ -1,0 +1,11 @@
+when rerendering happens in parent it also happens in the child as well
+context api = higher order functional component
+
+there are 2 things:
+1. consumer -> createContext()
+2. provider -> 
+contextProvider=()=>({children})=>{
+    return <Consumer.Provider>{children}</Consumer.Provider>
+}
+
+useEffect hook -> use for handling side effects
