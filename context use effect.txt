@@ -8,4 +8,9 @@ contextProvider=()=>({children})=>{
     return <Consumer.Provider>{children}</Consumer.Provider>
 }
 
-useEffect hook -> use for handling side effects
+useEffect hook -> use for handling the side effects
+
+component life cycle:
+1. mounting phase -> component creates and renders
+2. updation phase -> updating
+3. unmounting phase -> deleting/ getting removed from render tree
