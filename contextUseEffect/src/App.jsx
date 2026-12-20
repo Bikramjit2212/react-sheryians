@@ -9,15 +9,14 @@ const App = () => {
   
   return (
     <div>
-      Hello 
-      <button>increment</button>
-
-    <ContextProvider>
-      <Home/>
       
-    </ContextProvider>
 
+    {/* <ContextProvider>
+      <Home/>
       <About/>
+      
+    </ContextProvider> */}
+
       <Contact/>
     </div>
   )
