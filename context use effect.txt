@@ -14,3 +14,37 @@ component life cycle:
 1. mounting phase -> component creates and renders
 2. updation phase -> updating
 3. unmounting phase -> deleting/ getting removed from render tree
+
+use effect is also async
+
+we have to control the sideeffects of components, thats why I use it 
+useEffect(callback,[dependency array])
+1.if dependency array empty -> run once
+2.if [count] given then whenever count updates run only then 
+memory leak happens due to setInterval and to stop that we use return in useEffect, this is called as unmounting phase
+3. return ()=>{ } => unmounting phase tackles 
+
+eg:
+
+    let interval = setInterval(()=>{
+      console.log("in about");
+      
+    },1000)
+
+    useEffect(()=>{
+      console.log("About rendering..");
+       return()=>{
+        clearInterval(interval)
+        console.log("triggered bcz about removed");        
+       }
+    },[])
+
+
+to call any api we use axios
+
+this is how we use async axios to fetch data: 
+let getData = async()=>{
+    let res = await axios.get("https://fakestoreapi.com/products")
+    console.log(res.data);
+  }
+  getData()
