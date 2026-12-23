@@ -1,0 +1,12 @@
+whenever we need to fetch API from other website we need to use axios.get("API") 
+and bringing data from outside will return promise
+axios by default uses get api method
+
+to call the function only once => 
+  useEffect(() => {
+    getProductsData()
+  }, [])
+
+await => promise handler
+
+in object the key is not replaced it just gets updated
