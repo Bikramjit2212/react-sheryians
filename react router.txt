@@ -1,0 +1,33 @@
+when we have multiple navigations we use react router.
+it provides functionality -> can link multiple components on the basis of paths
+react router -> declarative -> behind the scene uses context API
+context API -> consumer, provider
+parent component which keeps multiple elements saved in it = <Routes>
+eg: 
+        <Routes>
+          <Route path="/home" element={<Home/>}/>
+          <Route path="/about" element={<About/>}/>
+          <Route path="/contact" element={<Contact/>}/>
+        </Routes>
+
+        // this is what makes the page dynamic
+
+react router =  helps to connect multiple pages
+documentation: https://reactrouter.com/home
+we need to wrap <Route> with <Routes> otherwise it will throw an error
+we have to wrap main componentin browserrouter :
+    <BrowserRouter>
+        <App/>
+    </BrowserRouter>
+
+<Route/> = it is a component
+
+1. browser router
+2. Routes
+3. route
+4. NavLink = for navigation 
+
+anchor tag reloads the whole page thats why we dont use anchor tag 
+
+outlet = a container, simple meaning accepting children & it is mandatory to write outlet otherwise child component of route will not be visible
+
