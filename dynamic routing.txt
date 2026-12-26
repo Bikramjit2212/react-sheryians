@@ -1,0 +1,23 @@
+this is how we write dynamic path: <Route path="/detail/:id" element={<ProductDetail />} />
+if means string & it can take anything in string 
+diff between declarative and data:
+declarative:
+api call comes after component renders  
+but in data aproach:
+API call can be before component render as well
+
+these types of protected routing are used in authentication:
+--------------------------
+import React from 'react'
+import { Navigate } from 'react-router';
+
+const ProtectedRoute = ({children}) => {
+    let isAdmin = false;
+    if(!isAdmin){
+        return <Navigate to={"/"}/>
+    }
+  return children
+}
+
+export default ProtectedRoute
+---------------------------
