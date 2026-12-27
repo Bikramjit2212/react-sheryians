@@ -1,0 +1,43 @@
+No components here -> except 1
+-> <RouterProvider routes />
+-> CreateBrowserRouter([{},{},{}])
+
+no type of wrapper is found in data routing
+
+
+1. main.jsx -> root -> render -> <AppRoutes/>
+2. inside AppRoutes -> return <RouterProvider router={router} />
+3. CreateBrowserRouter([{},{},{}])
+
+{} -> these all objects are <Route/>
+[] -> these array are routes 
+components -> that peice of code which we use repeatedly
+
+<NavLink> = part of react-router, which only works inside router 
+
+this is how we put nested in data routing:
+---------------------------------
+const AppRoutes = () => {
+  let router = createBrowserRouter([
+    {
+      path: "/",
+      element: <Home />,
+      children: [
+        {
+          path: "about",
+          element: <About />,
+        },
+        {
+          path: "services",
+          element: <Services />,
+        },
+      ],
+    },
+  ]);
+  return <RouterProvider router={router} />;
+};
+------------------------------------------
+
+
+never add '/' inside children = rule*
+when using data routing, we always have to to create layout
