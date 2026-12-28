@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
+import { Auth } from "../context/AuthContext";
 
 const RegisterPage = () => {
+
+  const {registeredUsers, setRegisteredUsers,setLoggedIn} = useContext(Auth)
   let navigate = useNavigate();
 
   let {
@@ -15,7 +18,12 @@ const RegisterPage = () => {
   
 
   let formSubmit = (data)=>{
-
+    let arr = [...registeredUsers, data]
+    setRegisteredUsers(arr)
+    alert("user registered successfully")
+    setLoggedIn(data)
+    localStorage.setItem('loggedinUser', JSON.stringify(data))
+    localStorage.setItem("registeredUsers", JSON.stringify(arr))
     reset()
   }
 
@@ -78,7 +86,7 @@ const RegisterPage = () => {
             <input
               {...register("password", {
                 required: "password is required",
-                minLeghth: {
+                minLength: {
                   value: 6,
                   message: "Minimum 6 character",
                 },

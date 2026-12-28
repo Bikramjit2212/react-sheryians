@@ -1,10 +1,13 @@
 
-import React from 'react'
+import React, { useContext } from 'react'
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router'
+import { Auth } from '../context/AuthContext';
+import { toast } from 'react-toastify';
 
 const LoginPage = () => {
 
+  const {registeredUsers,loggedIn, setLoggedIn} = useContext(Auth)
   let navigate = useNavigate()
   let {
       register,
@@ -16,7 +19,18 @@ const LoginPage = () => {
     
   
     let formSubmit = (data)=>{
-  
+      let user = registeredUsers.find((val)=>{
+        return val.email === data.email && val.password === data.password
+      })
+      if(!user){
+        toast.error("user not found")
+        reset()
+        return
+      }
+      setLoggedIn(user)
+      localStorage.setItem('loggedinUser', JSON.stringify(user))
+      toast.success('user logged In')
+      navigate("/main")
       reset()
     }
   return (

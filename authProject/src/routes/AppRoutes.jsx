@@ -4,6 +4,7 @@ import AuthLayout from '../layouts/AuthLayout';
 import MainLayout from '../layouts/MainLayout';
 import LoginPage from '../pages/LoginPage'
 import RegisterPage from '../pages/RegisterPage'
+import ProtectedRoute from './ProtectedRoute';
 
 const AppRoutes = () => {
 
@@ -24,7 +25,13 @@ const AppRoutes = () => {
         },
         {
           path:"/main",
-          element: <MainLayout/>
+          element: <ProtectedRoute/>,
+          children:[
+            {
+              path:"",
+              element: <MainLayout/>
+            }
+          ]
         }
     ])
   return (
