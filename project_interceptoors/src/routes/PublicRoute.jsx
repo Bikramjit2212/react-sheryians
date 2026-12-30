@@ -8,7 +8,7 @@ const PublicRoute = () => {
 
     
     if(loggedIn || !registeredUsers){
-        return<Navigate to={"/main"} />
+        return<Navigate to="/main" replace />
     }
   return (
     <Outlet/>

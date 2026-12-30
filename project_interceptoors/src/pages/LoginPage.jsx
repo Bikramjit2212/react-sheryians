@@ -1,38 +1,11 @@
 
-import React, { useContext } from 'react'
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router'
-import { Auth } from '../context/AuthContext';
-import { toast } from 'react-toastify';
+import React from 'react'
+import { useAuth } from '../hooks/useAuth';
 
 const LoginPage = () => {
+  let {register, loginFormSubmit, handleSubmit, navigate, errors} = useAuth()
 
-  const {registeredUsers,loggedIn, setLoggedIn} = useContext(Auth)
-  let navigate = useNavigate()
-  let {
-      register,
-      handleSubmit,
-      reset,
-      formState: { errors, isValid },
-    } = useForm();
-  
-    
-  
-    let formSubmit = (data)=>{
-      let user = registeredUsers.find((val)=>{
-        return val.email === data.email && val.password === data.password
-      })
-      if(!user){
-        toast.error("user not found")
-        reset()
-        return
-      }
-      setLoggedIn(user)
-      localStorage.setItem('loggedinUser', JSON.stringify(user))
-      toast.success('user logged In')
-      navigate("/main")
-      reset()
-    }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
 
@@ -49,7 +22,7 @@ const LoginPage = () => {
 
         {/* Login Form */}
         <form 
-        onSubmit={handleSubmit(formSubmit)}
+        onSubmit={handleSubmit(loginFormSubmit)}
         className="flex flex-col gap-5">
 
           {/* Email */}

@@ -1,33 +1,10 @@
-import React, { useContext } from "react";
-import { useNavigate } from "react-router";
-import { useForm } from "react-hook-form";
-import { Auth } from "../context/AuthContext";
+import React from "react";
+import { useAuth } from "../hooks/useAuth";
 
 const RegisterPage = () => {
 
-  const {registeredUsers, setRegisteredUsers,setLoggedIn} = useContext(Auth)
-  let navigate = useNavigate();
-
-  let {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isValid },
-  } = useForm();
-
+    let {register, registerFormSubmit, handleSubmit, navigate, errors} = useAuth()
   
-
-  let formSubmit = (data)=>{
-    let arr = [...registeredUsers, data]
-    setRegisteredUsers(arr)
-    alert("user registered successfully")
-    setLoggedIn(data)
-    localStorage.setItem('loggedinUser', JSON.stringify(data))
-    localStorage.setItem("registeredUsers", JSON.stringify(arr))
-    reset()
-  }
-
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
       <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl">
@@ -41,7 +18,7 @@ const RegisterPage = () => {
         </p>
 
         {/* Register Form */}
-        <form onSubmit={handleSubmit(formSubmit)} className="flex flex-col gap-5">
+        <form onSubmit={handleSubmit(registerFormSubmit)} className="flex flex-col gap-5">
           {/* Name */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
