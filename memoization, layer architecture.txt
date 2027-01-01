@@ -1,0 +1,25 @@
+memoization - not repeat
+memoize means saving something which needs continiously
+in react it stops unnecessary rerendering
+
+React.Memo -> memoize the functional components
+
+When you need to memoize any functional component use -> React.Memo( )
+
+reference always keeps changing in reference variables
+
+react memo works until there is no dynamic value changing in it
+
+Uses:
+1. memoizes functional component
+rules ->memoizes only works in static component, 
+change, update -> X [NO]
+
+React.memo only memoize functional component, in which no dynamic value is present
+
+we dont use react.memo unnecessarily it is a bad practice
+1. memorizes functional component
+2. (prev prop, new prop ) => { } => for checking particular value
+
+-----------------------------------
+useMemo = hold the result of an expensive operation
