@@ -1,0 +1,17 @@
+debouncing = runs only when there is a change in action, used in location as well
+
+throttling = doesnt matter how many input, runs only when the time comes that is given to it.
+
+useCase:
+lazy loading = scrollbar loading, its just a topic now not used,mostly used in animations
+
+lazy hook = converts import statements into promise
+let About = lazy(()=> import('../pages/About'))
+this is how we do it
+
+this is called as code splitting
+this helps to decrease the initial loading in the website
+
+suspense = holds the data until the data comes
+
+so fallback, suspense = covers the data loading in the site 
