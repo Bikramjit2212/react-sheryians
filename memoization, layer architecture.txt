@@ -23,3 +23,8 @@ we dont use react.memo unnecessarily it is a bad practice
 
 -----------------------------------
 useMemo = hold the result of an expensive operation
+
+only use when we need to memoize result of an expensive calculation 
+
+useMemo use case:
+1. in cart
